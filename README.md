@@ -14,6 +14,24 @@ npm run dev                    # http://localhost:3000
 
 `.env.local` в git не попадает и заполняется вручную — ключ читается только на сервере.
 
+## Встроенный чат модуля (JTBD_llm_module)
+
+На страницу добавлен один тег модуля (`app/layout.tsx`):
+
+```html
+<script src="https://jtbd-llm-module-xzlk.vercel.app/embed.js" async></script>
+```
+
+Адрес задаётся `NEXT_PUBLIC_AI_CHAT_SRC` — по умолчанию деплой модуля. Для локальной
+проверки поднимите модуль на `:3001` и запустите демо так:
+
+```bash
+NEXT_PUBLIC_AI_CHAT_SRC=http://localhost:3001/embed.js npm run dev
+```
+
+Origin сайта (`http://localhost:3000`) должен быть в `WEB_ALLOWED_ORIGINS` модуля, иначе
+`POST /api/web/chat` вернёт `403 forbidden_origin`.
+
 ## Провайдеры
 
 Код OpenAI-совместимый, поэтому провайдер меняется тремя переменными:
