@@ -6,8 +6,8 @@ import Script from "next/script";
 // (for example http://localhost:3001/embed.js). The origin of this site must be listed in
 // the module's WEB_ALLOWED_ORIGINS, or the widget posts nothing.
 const AI_CHAT_SRC =
-  process.env.NEXT_PUBLIC_AI_CHAT_SRC ?? "https://jtbd-llm-module-xzlk.vercel.app/embed.js";
-
+  process.env.NEXT_PUBLIC_AI_CHAT_SRC ?? "https://chat.zaiko.by/embed.js";
+const AI_CHAT_WIDGET_KEY = process.env.AI_CHAT_WIDGET_KEY ?? "https://chat.zaiko.by/embed.js";
 export const metadata: Metadata = {
   title: "LLM Stream Demo",
   description: "Мини-приложение: запрос к дешёвой LLM со стримингом ответа.",
@@ -18,7 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru">
       <body>
         {children}
-        <Script id="ai-chat-embed" src={AI_CHAT_SRC} strategy="afterInteractive" />
+        <Script id="ai-chat-embed" src={AI_CHAT_SRC}
+          data-tenant={AI_CHAT_WIDGET_KEY}
+          strategy="afterInteractive" />
         <Script id="tawk-to-widget"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
